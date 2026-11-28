@@ -18,6 +18,6 @@ class ContactController extends Controller
 
         Mail::to('lotusid.69@gmail.com')->send(new ContactMail($validated));
 
-        return back()->with('success', 'Pesan Anda telah berhasil terkirim!');
+        return back()->with('success-message', 'Pesan Anda telah berhasil terkirim!');
     }
 }

@@ -45,9 +45,9 @@
                 </div>
 
                 <div class="border border-gray-800 p-6 md:p-8 rounded-xl bg-gray-900/50">
-                    @if(session('success'))
+                    @if(session('success-message'))
                         <div class="bg-green-900 border border-green-700 text-green-200 p-4 rounded-lg mb-6">
-                            {{ session('success') }}
+                            {{ session('success-message') }}
                         </div>
                     @endif
 

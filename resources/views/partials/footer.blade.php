@@ -32,7 +32,6 @@
                 <div class="hidden md:block w-full">
                     <h3 class="uppercase text-base font-bold tracking-widest mb-6 text-white">Pillars</h3>
                     <div class="flex flex-col items-start space-y-4">
-                        <!-- Warna teks dikembalikan menjadi putih -->
                         <a href="/product/pillar/health" class="w-fit text-[15px] text-white border-b border-transparent hover:border-white transition-colors duration-200">Health</a>
                         <a href="/product/pillar/finance" class="w-fit text-[15px] text-white border-b border-transparent hover:border-white transition-colors duration-200">Finance</a>
                         <a href="/product/pillar/knowledge" class="w-fit text-[15px] text-white border-b border-transparent hover:border-white transition-colors duration-200">Knowledge</a>
@@ -75,9 +74,9 @@
 
             {{-- Kanan --}}
             <div class="w-full md:w-[30%] border border-gray-700 p-6 rounded-xl bg-gray-900/50 mt-6 md:mt-0">
-                @if (session('success'))
+                @if (session('success-message'))
                     <div class="bg-green-900 border border-green-700 text-green-200 p-4 rounded-lg mb-6 text-sm text-center">
-                        {{ session('success') }}
+                        {{ session('success-message') }}
                     </div>
                 @endif
 
