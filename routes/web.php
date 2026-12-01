@@ -10,21 +10,22 @@ Route::get('/', [ProductController::class, 'home']);
 // BERANDA/HOME/HALAMAN UTAMA | END
 
 // PRODUK
-Route::get('/product', [ProductController::class, 'catalog']);
+Route::get('/product', [ProductController::class, 'catalog'])->name('product.catalog');
+Route::get('/product/{id}', [ProductController::class, 'showProduct'])->name('product.detail');
+Route::get('/product/pillar/{pillar:slug}', [ProductController::class, 'showPillar'])->name('product.pillar'); // PILLAR
 
-// Pillar
-Route::get('/product/pillar/{pillar:slug}', [ProductController::class, 'showPillar']);
-
-Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.detail');
-
-// PRODUK | END
-
-// CART/KERANJANG
-Route::get('/cart', [ProductController::class, 'cart']);
+// Cart
+Route::get('/cart', [ProductController::class, 'cart'])->name('cart');
 Route::post('/cart/add/{id}', [ProductController::class, 'addToCart'])->name('cart.add');
 Route::post('/cart/remove/{id}', [ProductController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/quantity/{id}', [ProductController::class, 'updateQuantity'])->name('cart.quantity');
 
-// CART/KERANJANG | END
+// Checkout
+Route::get('/checkout', [ProductController::class, 'checkout'])->name('checkout');
+Route::post('/checkout', [ProductController::class, 'checkout']);
+
+
+// PRODUK | END
 
 // ABOUT US
 Route::get('/about-us', function () {
