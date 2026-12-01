@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use App\Models\Pillar;
 use Illuminate\Support\Str;
 
 class PillarSeeder extends Seeder
@@ -24,12 +24,10 @@ class PillarSeeder extends Seeder
         ];
 
         foreach ($pillars as $pillar) {
-            DB::table('pillars')->insert([
+            Pillar::create([
                 'name' => $pillar['name'],
                 'slug' => Str::slug($pillar['name']),
                 'color' => $pillar['color'],
-                'created_at' => now(),
-                'updated_at' => now(),
             ]);
         }
     }
