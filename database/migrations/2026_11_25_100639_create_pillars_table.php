@@ -14,7 +14,7 @@ class CreatePillarsTable extends Migration
     public function up()
     {
         Schema::create('pillars', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->string('name'); // Contoh: Health, Finance
             $table->string('slug'); // Contoh: health, finance
             $table->timestamps();

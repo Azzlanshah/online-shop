@@ -9,9 +9,21 @@ return new class extends Migration
     public function up()
     {
         Schema::create('pillar_product', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('pillar_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->uuid('pillar_id');
+            $table->uuid('product_id');
+
+            $table->foreign('pillar_id')
+                ->references('id')
+                ->on('pillars')
+                ->cascadeOnDelete();
+
+            $table->foreign('product_id')
+                ->references('id')
+                ->on('products')
+                ->cascadeOnDelete();
+
+            $table->unique(['pillar_id', 'product_id']);
+
             $table->timestamps();
         });
     }
