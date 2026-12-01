@@ -7,7 +7,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 @foreach ($products as $product)
-                    <a href="{{ route('product.detail', $product->id) }}"
+                    <a href="{{ route('product.detail', $product->slug) }}"
                         class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden flex flex-col aspect-[3/4] hover:border-gray-600 transition-all shadow-lg group block">
                         <div class="w-full aspect-square relative bg-gray-800 overflow-hidden">
                             <img src="{{ asset('assets/images/' . $product->image) }}"

@@ -11,7 +11,7 @@ Route::get('/', [ProductController::class, 'home']);
 
 // PRODUK
 Route::get('/product', [ProductController::class, 'catalog'])->name('product.catalog');
-Route::get('/product/{id}', [ProductController::class, 'showProduct'])->name('product.detail');
+Route::get('/product/{product:slug}', [ProductController::class, 'showProduct'])->name('product.detail');
 Route::get('/product/pillar/{pillar:slug}', [ProductController::class, 'showPillar'])->name('product.pillar'); // PILLAR
 
 // Cart
