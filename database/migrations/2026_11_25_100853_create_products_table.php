@@ -14,7 +14,7 @@ class CreateProductsTable extends Migration
             $table->string('slug', 170);
             $table->text('description')->nullable();
             $table->integer('price')->unsigned()->default(0);
-            $table->string('image', 255)->nullable();
+            $table->string('image', 255);
             $table->integer('stock')->default(0);
             $table->boolean('is_active')->default(1);
             $table->boolean('is_trending')->default(0);

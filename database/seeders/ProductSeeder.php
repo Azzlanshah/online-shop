@@ -16,7 +16,7 @@ class ProductSeeder extends Seeder
                 'price' => 150000,
                 'stock' => 20,
                 'image' => 'buku-atomic-habits.png',
-                'pillars' => [3, 6]
+                'pillars' => [3, 6, 8, 10]
             ],
             [
                 'name' => 'Suplemen Vitamin C',
@@ -44,8 +44,7 @@ class ProductSeeder extends Seeder
                 'price' => 250000,
                 'stock' => 10,
                 'image' => 'dumbbell.png',
-                '
-            pillars' => [1]
+                'pillars' => [1]
             ],
             [
                 'name' => 'Kopi Arabika Premium',
@@ -101,8 +100,7 @@ class ProductSeeder extends Seeder
                 'price' => 750000,
                 'stock' => 8,
                 'image' => 'smartwatch.png',
-                '
-            pillars' => [1, 10]
+                'pillars' => [1, 10]
             ],
             [
                 'name' => 'Parfum Unisex Signature',
