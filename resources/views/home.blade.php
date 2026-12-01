@@ -66,7 +66,7 @@
             <div class="flex justify-between items-center mb-8">
                 <!-- JUDUL DIGANTI DI SINI -->
                 <h2 class="text-3xl font-bold">Produk Terbaru</h2>
-                <a href="/product" class="text-sm text-gray-400 hover:text-white underline transition-colors">Lihat
+                <a href="{{ route('product.catalog') }}" class="text-sm text-gray-400 hover:text-white underline transition-colors">Lihat
                     Semua</a>
             </div>
 
@@ -80,8 +80,8 @@
                         </div>
                         <div class="p-4">
                             <h3 class="font-bold text-sm text-white line-clamp-1">{{ $product->name }}</h3>
-                            <p class="font-bold text-green-500 text-sm mt-1">Rp
-                                {{ number_format($product->price, 0, ',', '.') }}</p>
+                            <p class="font-bold text-green-500 text-sm mt-1">
+                                Rp{{ number_format($product->price, 0, ',', '.') }}</p>
                         </div>
                     </a>
                 @endforeach

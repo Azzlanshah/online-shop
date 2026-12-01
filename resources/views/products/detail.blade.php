@@ -1,8 +1,8 @@
 @extends('layouts.main')
 
 @section('content')
-    <section class="py-12 bg-gray-950 min-h-screen text-white">
-        <div class="max-w-4xl mx-auto px-4">
+    <section class="py-12 min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             @if (session('success'))
                 <div class="bg-green-600 text-white p-3 rounded mb-6 text-sm">
@@ -22,7 +22,7 @@
                         </h1>
 
                         <p class="text-green-400 text-xl font-bold mb-4">
-                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                            Rp{{ number_format($product->price, 0, ',', '.') }}
                         </p>
 
                         <p class="text-gray-400 text-sm mb-6">
@@ -30,13 +30,15 @@
                         </p>
                     </div>
 
-                    <div class="flex gap-4">
+                    <div class="grid grid-cols-2 gap-4">
 
-                        {{-- Tombol Beli Sekarang --}}
-                        <button
-                            class="flex-1 bg-yellow-300 text-black text-center py-2 rounded font-bold text-sm hover:bg-yellow-400">
-                            Beli Sekarang
-                        </button>
+                        {{-- Tombol Beli --}}
+                        <a href="{{ route('checkout', ['product_id' => $product->id]) }}">
+                            <button
+                                class="w-full bg-yellow-300 text-black text-center py-2 rounded font-bold text-sm hover:bg-yellow-400">
+                                Beli
+                            </button>
+                        </a>
 
                         {{-- Tombol Tambah Keranjang --}}
                         <form action="{{ route('cart.add', $product->id) }}" method="POST" class="flex-1">
