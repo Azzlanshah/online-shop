@@ -76,8 +76,7 @@
 
                                                 {{-- Tombol Kurang (-) --}}
                                                 <button type="submit" name="quantity" value="{{ $item['quantity'] - 1 }}"
-                                                    class="w-8 h-8 flex items-center justify-center bg-gray-800 hover:bg-gray-700 text-white rounded-full font-bold transition {{ $item['quantity'] <= 1 ? 'opacity-50 cursor-not-allowed' : '' }}"
-                                                    {{ $item['quantity'] <= 1 ? 'disabled' : '' }}>
+                                                    class="w-8 h-8 flex items-center justify-center bg-gray-800 hover:bg-gray-700 text-white rounded-full font-bold transition">
                                                     -
                                                 </button>
 

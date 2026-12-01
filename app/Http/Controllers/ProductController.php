@@ -79,7 +79,7 @@ class ProductController extends Controller
     }
 
     // Hapus produk dari keranjang
-    public function removeFromCart(int $id)
+    public function removeFromCart(string $id)
     {
         $cart = session()->get('cart', []);
         if (isset($cart[$id])) {
@@ -89,7 +89,7 @@ class ProductController extends Controller
         return redirect()->back();
     }
 
-    public function updateQuantity(Request $request, int $id)
+    public function updateQuantity(Request $request, string $id)
     {
         // Harus ada isinya, harus bilangan bulat, minimal angka 0 (tidak boleh minus)
         $request->validate([
