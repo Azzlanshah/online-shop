@@ -25,15 +25,14 @@ class ProductController extends Controller
         return view('products.catalog', compact('products'));
     }
 
-    // Menampilkan halaman produk berdasarkan ID produk
-    public function showProduct(int $id)
+    // Menampilkan halaman produk (berdasarkan slug produk)
+    public function showProduct(Product $product)
     {
-        $product = Product::findOrFail($id);
         return view('products.detail', compact('product'));
     }
 
     // Pillar
-    // Menampilkan semua produk dengan pillar tertentu
+    // Menampilkan semua produk (berdasarkan pillar tertentu)
     public function showPillar(Pillar $pillar)
     {
         $products = $pillar->products()->where('is_active', 1)->get();
@@ -53,7 +52,7 @@ class ProductController extends Controller
     }
 
     // Tambah produk ke keranjang
-    public function addToCart(int $id)
+    public function addToCart(string $id)
     {
         $product = Product::with('pillars')->findOrFail($id);
         $cart = session()->get('cart', []);
