@@ -1,11 +1,13 @@
 <nav class="bg-black text-white sticky top-0 z-50 border-b border-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
 
+        {{-- LOGO --}}
         <div class="flex items-center gap-2">
             <img src="{{ asset('assets/logo/logo_master_no-bg.png') }}" alt="Logo Lotus" class="h-8 w-auto">
             <a href="/" class="text-xl font-bold uppercase tracking-widest">Lotus</a>
         </div>
 
+        {{-- TENGAH (LAYAR NON HP) --}}
         <div class="hidden md:flex space-x-8 items-center">
             <div class="relative group py-2">
                 <a href="/product" class="hover:text-gray-400 cursor-pointer">Product ▾</a>
@@ -40,6 +42,7 @@
             <a href="/contact" class="hover:text-gray-400">Contact</a>
         </div>
 
+        {{-- KANAN --}}
         <div class="flex items-center space-x-4">
             @php
                 $cart = session()->get('cart', []);
@@ -57,7 +60,7 @@
                     class="w-6 h-6 brightness-0 invert">
 
                 <!-- Jumlah item di keranjang -->
-                <span
+                <span id="cart-count"
                     class="absolute -top-2 -right-2 bg-white text-black text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                     {{ $totalItem }}
                 </span>
@@ -70,6 +73,7 @@
         </div>
     </div>
 
+    {{-- TENGAH (LAYAR HP) --}}
     <div id="menu-hp" class="hidden md:hidden bg-black border-t border-gray-800 text-center py-4 px-4 space-y-2">
         <div class="text-gray-500 text-sm uppercase tracking-widest pt-2 pb-2">Product</div>
 
@@ -106,5 +110,13 @@
     const menu = document.getElementById('menu-hp');
     tombol.addEventListener('click', function() {
         menu.classList.toggle('hidden');
+    });
+
+    window.addEventListener('cart-updated', function(event) {
+        const cartCount = document.getElementById('cart-count');
+
+        if (cartCount) {
+            cartCount.textContent = event.detail.cartCount;
+        }
     });
 </script>

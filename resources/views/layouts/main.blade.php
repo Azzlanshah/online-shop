@@ -22,6 +22,8 @@
             overflow-x: hidden;
         }
     </style>
+
+    <script src="{{ mix('js/app.js') }}" defer></script>
 </head>
 
 <body class="bg-gray-950 text-white font-sans flex flex-col min-h-screen">

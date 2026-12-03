@@ -39,8 +39,8 @@ class ProductController extends Controller
 
         return view('products.pillar', compact('products', 'pillar'));
     }
-
     // PRODUK | END
+
 
 
     // KERANJANG
@@ -51,7 +51,7 @@ class ProductController extends Controller
         return view('cart.index', compact('cart'));
     }
 
-    // Tambah produk ke keranjang
+    // TAMBAH PRODUK ke keranjang
     public function addToCart(string $id)
     {
         $product = Product::with('pillars')->findOrFail($id);
@@ -75,10 +75,22 @@ class ProductController extends Controller
         }
 
         session()->put('cart', $cart);
-        return redirect()->back()->with('success', 'Produk berhasil dimasukkan ke keranjang!');
+
+        $totalItem = 0;
+        foreach ($cart as $c) {
+            $totalItem += $c['quantity'];
+        }
+
+        return response()->json(
+            [
+                'success' => true,
+                'message' => 'Produk berhasil dimasukkan ke keranjang!',
+                'cart_count' => $totalItem
+            ]
+        );
     }
 
-    // Hapus produk dari keranjang
+    // HAPUS PRODUK dari keranjang
     public function removeFromCart(string $id)
     {
         $cart = session()->get('cart', []);
@@ -89,6 +101,7 @@ class ProductController extends Controller
         return redirect()->back();
     }
 
+    // PERBARUI JUMLAH PRODUK di keranjang
     public function updateQuantity(Request $request, string $id)
     {
         // Harus ada isinya, harus bilangan bulat, minimal angka 0 (tidak boleh minus)
@@ -114,6 +127,7 @@ class ProductController extends Controller
     }
 
     // KERANJANG | END
+
 
 
     // BELI

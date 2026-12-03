@@ -4,12 +4,6 @@
     <section class="py-12 min-h-screen">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            @if (session('success'))
-                <div class="bg-green-600 text-white p-3 rounded mb-6 text-sm">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-gray-900 p-6 rounded-lg border border-gray-800">
 
                 <img src="{{ asset('assets/images/' . $product->image) }}" alt="{{ $product->name }}"
@@ -31,7 +25,6 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
-
                         {{-- Tombol Beli --}}
                         <a href="{{ route('checkout', ['product_id' => $product->id]) }}">
                             <button
@@ -40,14 +33,12 @@
                             </button>
                         </a>
 
-                        {{-- Tombol Tambah Keranjang --}}
-                        <form action="{{ route('cart.add', $product->id) }}" method="POST" class="flex-1">
-                            @csrf
-                            <button type="submit"
-                                class="w-full bg-white text-black text-center py-2 rounded font-bold text-sm hover:bg-gray-300">
-                                + Keranjang
-                            </button>
-                        </form>
+                        {{-- Tombol Tambah Ke Keranjang --}}
+                        <div id="app">
+                            <add-to-cart product-id="{{ $product->id }}"></add-to-cart>
+
+                            <toast-container></toast-container>
+                        </div>
 
                     </div>
                 </div>

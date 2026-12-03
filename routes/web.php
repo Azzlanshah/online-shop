@@ -43,3 +43,7 @@ Route::get('/contact', function () {
 Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.send');
 
 // KONTAK | END
+
+Route::get('/vue-test', function () {
+    return view('vue-test');
+});
