@@ -6,7 +6,7 @@
 
             {{-- Kiri --}}
             <div class="w-full md:w-[40%] flex flex-col items-center text-center md:items-start md:text-left">
-                <img src="{{ asset('assets/logo/logo_master_no-bg.png') }}" alt="Logo Lotus" class="h-32 md:h-64 w-32 md:w-auto">
+                <img src="{{ asset('assets/logo/logo.png') }}" alt="Logo Lotus" class="h-32 md:h-64 w-32 md:w-auto">
                 
                 <p class="w-full md:w-3/4 text-gray-300 text-sm md:text-base leading-relaxed mt-6">
                     Pilihan produk terbaik untuk membantu Anda berkembang di setiap aspek kehidupan.

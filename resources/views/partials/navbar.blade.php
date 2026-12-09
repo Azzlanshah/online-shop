@@ -3,7 +3,7 @@
 
         {{-- LOGO --}}
         <div class="flex items-center gap-2">
-            <img src="{{ asset('assets/logo/logo_master_no-bg.png') }}" alt="Logo Lotus" class="h-8 w-auto">
+            <img src="{{ asset('assets/logo/logo.png') }}" alt="Logo Lotus" class="h-8 w-auto">
             <a href="/" class="text-xl font-bold uppercase tracking-widest">Lotus</a>
         </div>
 
@@ -70,6 +70,12 @@
             <button id="tombol-menu" class="md:hidden block">
                 <img src="{{ asset('assets/icons/menu.svg') }}" alt="Menu" class="w-6 h-6 brightness-0 invert">
             </button>
+
+            <div>
+                <a href="/login">
+                    <img src="{{ asset('assets/icons/login.svg') }}" alt="Login" class="w-6 h-6 brightness-0 invert">
+                </a>
+            </div>
         </div>
     </div>
 

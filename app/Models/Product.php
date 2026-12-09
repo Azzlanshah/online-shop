@@ -10,10 +10,7 @@ class Product extends Model
 {
     use HasFactory;
 
-    protected $table = 'products';
-
     protected $keyType = 'string';
-
     public $incrementing = false;
 
     const UPDATED_AT = null;
@@ -45,5 +42,10 @@ class Product extends Model
     public function pillars()
     {
         return $this->belongsToMany(Pillar::class);
+    }
+
+    public function cartItems()
+    {
+        return $this->hasMany(CartItem::class);
     }
 }

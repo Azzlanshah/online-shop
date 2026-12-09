@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 // BERANDA/HOME/HALAMAN UTAMA
@@ -47,3 +49,8 @@ Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.
 Route::get('/vue-test', function () {
     return view('vue-test');
 });
+
+Route::get('/login', [LoginController::class, 'index']);
+
+Route::get('/register', [RegisterController::class, 'index']);
+Route::post('/register', [RegisterController::class, 'store']);

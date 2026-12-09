@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {{-- ICON --}}
-    <link rel="icon" href="{{ asset('assets/logo/logo_master_no-bg.png') }}">
+    <link rel="icon" href="{{ asset('assets/logo/logo.png') }}">
 
     {{-- TITLE --}}
     <title>Lotus - Grow in Every Aspect</title>
@@ -26,7 +26,7 @@
     <script src="{{ mix('js/app.js') }}" defer></script>
 </head>
 
-<body class="bg-gray-950 text-white font-sans flex flex-col min-h-screen">
+<body class="min-h-screen bg-gray-950 text-white font-sans flex flex-col">
 
     @if (empty($hideNavbar))
         @include('partials.navbar')

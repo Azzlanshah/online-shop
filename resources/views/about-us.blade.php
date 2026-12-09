@@ -17,7 +17,7 @@
 
                 <!-- Logo (Ukuran disesuaikan agar pas) -->
                 <div class="md:col-span-1 flex flex-col items-center md:items-center justify-center">
-                    <img src="{{ asset('assets/logo/logo_master_no-bg.png') }}" alt="Lotus Logo" class="w-48 md:w-64 max-w-full object-contain mb-4">
+                    <img src="{{ asset('assets/logo/logo.png') }}" alt="Lotus Logo" class="w-48 md:w-64 max-w-full object-contain mb-4">
                     <span class="text-xl md:text-2xl font-black tracking-widest uppercase text-white">Lotus</span>
                 </div>
             </div>
