@@ -23510,29 +23510,16 @@ var toastStyles = {
     addToCart: function addToCart() {
       var _this = this;
       return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
-        var guestToken, response, _t;
+        var response, _t;
         return _regenerator().w(function (_context) {
           while (1) switch (_context.p = _context.n) {
             case 0:
               _this.loading = true;
               _context.p = 1;
-              guestToken = localStorage.getItem('guest_token'); // // Mengirim permintaan HTTP POST ke Laravel
-              // // Route akan meneruskan permintaan ke function addToCart() di ProductController untuk menambahkan produk ke keranjang
-              // const response = await window.axios.post('api/cart/add/', {
-              //     product_id: this.productId,
-              //     guest_token: guestToken,
-              // });
               _context.n = 2;
-              return window.axios.post('http://127.0.0.1:8000/api/cart/add', {
-                product_id: _this.productId,
-                guest_token: guestToken
-              });
+              return window.axios.post("/cart/add/".concat(_this.productId));
             case 2:
               response = _context.v;
-              if (response.data.guest_token) {
-                localStorage.setItem('guest_token', response.data.guest_token);
-              }
-
               // Membuat event buatan bernama "cart-updated",
               // lalu mengirimkan jumlah item/produk di keranjang ke file views/partials/navbar.blade.php
               window.dispatchEvent(new CustomEvent('cart-updated', {

@@ -16,15 +16,15 @@ class RegisterController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'name' => 'required|min:4|max:255',
+            'name' => 'required|string|min:4|max:255',
             'email' => 'required|max:255|email:dns',
-            'password' => 'required|min:6|max:255',
+            'password' => 'required|string|min:6|max:255',
         ]);
 
         $validatedData['password'] = Hash::make($validatedData['password']);
 
         User::create($validatedData);
 
-        return redirect('/login');
+        return redirect('/login')->with('loginSuccess', 'Registration Successfull, Please Login!');
     }
 }

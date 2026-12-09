@@ -46,11 +46,8 @@ Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.
 
 // KONTAK | END
 
-Route::get('/vue-test', function () {
-    return view('vue-test');
-});
-
 Route::get('/login', [LoginController::class, 'index']);
+Route::post('/login', [LoginController::class, 'authenticate']);
 
 Route::get('/register', [RegisterController::class, 'index']);
 Route::post('/register', [RegisterController::class, 'store']);
