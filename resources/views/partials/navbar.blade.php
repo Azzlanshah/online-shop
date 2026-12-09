@@ -8,12 +8,16 @@
         </div>
 
         {{-- TENGAH (LAYAR NON HP) --}}
-        <div class="hidden md:flex space-x-8 items-center">
-            <div class="relative group py-2">
-                <a href="/product" class="hover:text-gray-400 cursor-pointer">Product ▾</a>
+        <div class="flex space-x-8 items-center">
+            <div class="relative hover:text-gray-400 cursor-pointer"
+                onmouseover="document.getElementById('pillarsDropdown').classList.toggle('hidden')">
+                <a href="/product">Product</a>
+                <button type="button" onclick="document.getElementById('pillarsDropdown').classList.toggle('hidden')">
+                    ▾
+                </button>
 
-                <div
-                    class="absolute top-full left-0 w-64 bg-black border border-gray-800 rounded-lg shadow-xl hidden group-hover:grid grid-cols-2 gap-2 p-3 z-50">
+                <div id="pillarsDropdown"
+                    class="hidden absolute top-full left-0 w-64 bg-black border border-gray-800 rounded-lg shadow-xl p-3 space-y-3 z-50">
                     <a href="/product/pillar/health" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #0F6B4C;">Health</a>
                     <a href="/product/pillar/finance" class="block p-2 text-sm text-white rounded hover:opacity-80"
@@ -66,58 +70,44 @@
                 </span>
             </a>
 
-            {{-- Ikon/tombol menu pada layar hp --}}
-            <button id="tombol-menu" class="md:hidden block">
-                <img src="{{ asset('assets/icons/menu.svg') }}" alt="Menu" class="w-6 h-6 brightness-0 invert">
-            </button>
-
             <div>
                 <a href="/login">
                     <img src="{{ asset('assets/icons/login.svg') }}" alt="Login" class="w-6 h-6 brightness-0 invert">
                 </a>
             </div>
+
+            {{-- Ikon/tombol menu pada layar hp --}}
+            <button id="toggler" onclick="document.getElementById('toggler-items').classList.toggle('hidden')"
+                class="block md:hidden">
+                <img src="{{ asset('assets/icons/menu.svg') }}" alt="Menu" class="w-6 h-6 brightness-0 invert">
+            </button>
+
+            <div class="relative">
+                <div id="toggler-items"
+                    class="hidden absolute top-7 right-5 w-40 bg-dark border border-gray-800 rounded-lg shadow-xl z-50">
+                    <a href="/logout" class="block space-x-2 p-2">
+                        <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                            class="w-6 h-6 brightness-0 invert inline-block">
+                        <p class="inline-block">Logout</p>
+                    </a>
+                    <a href="/logout" class="block space-x-2 p-2">
+                        <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                            class="w-6 h-6 brightness-0 invert inline-block">
+                        <p class="inline-block">Logout</p>
+                    </a>
+                    <p class="border-t border-gray-800 m-0 p-0"></p>
+                    <a href="/logout" class="block space-x-2 p-2">
+                        <img src="{{ asset('assets/icons/menu.svg') }}" alt="Login"
+                            class="w-6 h-6 brightness-0 invert inline-block">
+                        <p class="inline-block">Dashboard</p>
+                    </a>
+                </div>
+            </div>
         </div>
-    </div>
-
-    {{-- TENGAH (LAYAR HP) --}}
-    <div id="menu-hp" class="hidden md:hidden bg-black border-t border-gray-800 text-center py-4 px-4 space-y-2">
-        <div class="text-gray-500 text-sm uppercase tracking-widest pt-2 pb-2">Product</div>
-
-        <a href="/product/pillar/health" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #0F6B4C;">Health</a>
-        <a href="/product/pillar/finance" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #B8860B;">Finance</a>
-        <a href="/product/pillar/knowledge" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #16325C;">Knowledge</a>
-        <a href="/product/pillar/relationships" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #7A2340;">Relationships</a>
-        <a href="/product/pillar/career" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #10182B;">Career</a>
-        <a href="/product/pillar/mindset" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #4B2E6E;">Mindset</a>
-        <a href="/product/pillar/lifestyle" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #1F5C57;">Lifestyle</a>
-        <a href="/product/pillar/purpose" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #204D34;">Purpose</a>
-        <a href="/product/pillar/home" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #3A3F47;">Home</a>
-        <a href="/product/pillar/style" class="block py-2 text-white rounded hover:opacity-80"
-            style="background-color: #5A2A52;">Style</a>
-
-        <div class="border-t border-gray-800 my-4"></div>
-
-        <a href="/about-us" class="block py-2 hover:text-gray-400">About Us</a>
-        <a href="/contact" class="block py-2 hover:text-gray-400">Contact</a>
     </div>
 </nav>
 
 <script>
-    const tombol = document.getElementById('tombol-menu');
-    const menu = document.getElementById('menu-hp');
-    tombol.addEventListener('click', function() {
-        menu.classList.toggle('hidden');
-    });
-
     window.addEventListener('cart-updated', function(event) {
         const cartCount = document.getElementById('cart-count');
 
