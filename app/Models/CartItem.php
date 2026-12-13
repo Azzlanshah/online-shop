@@ -13,6 +13,8 @@ class CartItem extends Model
     protected $keyType = 'string';
     public $incrementing = false;
 
+    protected $guarded = 'id';
+
     protected static function boot()
     {
         parent::boot();

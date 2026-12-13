@@ -57,15 +57,15 @@
                 }
             @endphp
 
-            <a href="/cart" class="relative flex items-center">
+            <a href="{{ route('cart.index') }}" class="relative flex items-center">
 
                 {{-- Ikon/tombol Keranjang --}}
-                <img src="{{ asset('assets/icons/shopping_cart.svg') }}" alt="Keranjang"
+                <img src="{{ asset('assets/icons/cart-stroke-round.svg') }}" alt="Keranjang"
                     class="w-6 h-6 brightness-0 invert">
 
                 <!-- Jumlah item di keranjang -->
                 <span id="cart-count"
-                    class="absolute -top-2 -right-2 bg-white text-black text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                    class="absolute -top-2 -right-2 text-black text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                     {{ $totalItem }}
                 </span>
             </a>
@@ -82,7 +82,7 @@
                 <img src="{{ asset('assets/icons/menu.svg') }}" alt="Menu" class="w-6 h-6 brightness-0 invert">
             </button>
 
-            <div class="relative">
+            {{-- <div class="relative">
                 <div id="toggler-items"
                     class="hidden absolute top-7 right-5 w-40 bg-dark border border-gray-800 rounded-lg shadow-xl z-50">
                     <a href="/logout" class="block space-x-2 p-2">
@@ -102,12 +102,90 @@
                         <p class="inline-block">Dashboard</p>
                     </a>
                 </div>
+            </div> --}}
+
+            <!-- DROPDOWN -->
+            <div class="relative inline-block text-left" id="dropdown-wrapper">
+
+                <!-- Trigger Button -->
+                <button type="button" id="dropdown-button" class="shadow-sm hover:bg-gray-800" aria-expanded="false"
+                    aria-haspopup="true">
+                    <img src="{{ asset('assets/icons/account_circle.svg') }}" alt=""
+                        class="w-6 h-6 brightness-0 invert">
+                </button>
+
+                <!-- Dropdown Menu -->
+                <div id="dropdown-menu"
+                    class="hidden absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md shadow-lg ring-1 ring-white focus:outline-none"
+                    role="menu">
+                    <div class="py-1" role="none">
+                        @if (auth()->check() && auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}"
+                                class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">
+                                <img src="{{ asset('assets/icons/square-dashboard-stroke-round.svg') }}" alt="Login"
+                                    class="w-6 h-6 brightness-0 invert inline-block">
+                                <p class="inline-block">Dashboard Admin</p>
+                            </a>
+                        @else
+                            <a href="{{ route('user.dashboard') }}"
+                                class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">
+                                <img src="{{ asset('assets/icons/square-dashboard-stroke-round.svg') }}" alt="Login"
+                                    class="w-6 h-6 brightness-0 invert inline-block">
+                                <p class="inline-block">My Dashboard</p>
+                            </a>
+                        @endif
+                        <a href="#" class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">
+                            <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                                class="w-6 h-6 brightness-0 invert inline-block">
+                            <p class="inline-block">Logout</p>
+                        </a>
+                        <a href="#" class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800"
+                            role="menuitem">
+                            <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                                class="w-6 h-6 brightness-0 invert inline-block">
+                            <p class="inline-block">Logout</p>
+                        </a>
+
+                        <!-- Divider -->
+                        <div class="my-1 h-px bg-gray-200"></div>
+
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit"
+                                class="block w-full px-4 py-2 space-x-4 text-left text-sm hover:bg-gray-800"
+                                role="menuitem">
+                                <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                                    class="w-6 h-6 brightness-0 invert inline-block">
+                                <p class="inline-block">Logout</p>
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </nav>
 
 <script>
+    const btn = document.getElementById('dropdown-button');
+    const menu = document.getElementById('dropdown-menu');
+    const wrapper = document.getElementById('dropdown-wrapper');
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Klik di luar → tutup
+    document.addEventListener('click', (e) => {
+        if (!wrapper.contains(e.target)) {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
     window.addEventListener('cart-updated', function(event) {
         const cartCount = document.getElementById('cart-count');
 

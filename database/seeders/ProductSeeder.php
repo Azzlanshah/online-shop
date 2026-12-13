@@ -113,7 +113,7 @@ class ProductSeeder extends Seeder
                 'description' => 'Pilihan produk terbaik untuk mendukung pertumbuhan Anda di berbagai aspek kehidupan.',
                 'price' => $prod['price'],
                 'stock' => $prod['stock'],
-                'image' => $slug . '.png',
+                'image_path' => $slug . '.png',
                 'is_active' => 1,
                 'is_trending' => $index < 4 ? 1 : 0,
                 'is_best_seller' => 0,

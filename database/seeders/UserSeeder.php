@@ -31,6 +31,8 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Alpha Autumn',
                 'password' => Hash::make('password'),
+                'phone' => '083831323334',
+                'address' => 'Jl. Merdeka Lk. 1',
             ]
         );
 
@@ -40,6 +42,8 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Beta Backbond',
                 'password' => Hash::make('password'),
+                'phone' => '083831323334',
+                'address' => 'Jl. Pahlawan Lk. 4',
             ]
         );
     }

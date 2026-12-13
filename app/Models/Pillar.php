@@ -13,11 +13,13 @@ class Pillar extends Model
     protected $keyType = 'string';
     public $incrementing = false;
 
-    protected $fillable = [
-        'name',
-        'slug',
-        'color'
-    ];
+    // protected $fillable = [
+    //     'name',
+    //     'slug',
+    //     'color'
+    // ];
+
+    protected $guarded = 'id';
 
     protected static function boot()
     {

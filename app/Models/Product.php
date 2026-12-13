@@ -15,18 +15,20 @@ class Product extends Model
 
     const UPDATED_AT = null;
 
-    protected $fillable = [
-        'name',
-        'slug',
-        'description',
-        'price',
-        'image',
-        'stock',
-        'is_active',
-        'is_trending',
-        'is_best_seller',
-        'is_featured'
-    ];
+    // protected $fillable = [
+    //     'name',
+    //     'slug',
+    //     'description',
+    //     'price',
+    //     'image',
+    //     'stock',
+    //     'is_active',
+    //     'is_trending',
+    //     'is_best_seller',
+    //     'is_featured'
+    // ];
+
+    protected $guarded = 'id';
 
     protected static function boot()
     {
@@ -47,5 +49,15 @@ class Product extends Model
     public function cartItems()
     {
         return $this->hasMany(CartItem::class);
+    }
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class);
     }
 }

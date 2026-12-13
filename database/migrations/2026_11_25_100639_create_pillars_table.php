@@ -17,6 +17,8 @@ class CreatePillarsTable extends Migration
             $table->uuid('id')->primary();
             $table->string('name'); // Contoh: Health, Finance
             $table->string('slug'); // Contoh: health, finance
+            $table->string('color', 7)->default('#FFFFFF');;
+            $table->string('icon_path')->nullable();
             $table->timestamps();
         });
     }
