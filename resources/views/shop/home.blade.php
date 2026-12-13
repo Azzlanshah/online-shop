@@ -10,10 +10,10 @@
                 Anda.
             </p>
             <div class="space-x-4">
-                <a href="/product"
+                <a href="{{ route('products.catalog') }}"
                     class="bg-white text-black px-8 py-3 font-bold rounded hover:bg-gray-300 transition-colors">Lihat
                     Produk</a>
-                <a href="/about-us"
+                <a href="{{ route('about-us') }}"
                     class="border border-white px-8 py-3 font-bold rounded hover:bg-gray-800 transition-colors">Tentang
                     Kami</a>
             </div>
@@ -26,34 +26,34 @@
             <h2 class="text-3xl font-bold text-center mb-8">10 Pilar Kehidupan</h2>
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                <a href="/product/pillar/health"
+                <a href="/products/pillar/health"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #0F6B4C;">Health</a>
-                <a href="/product/pillar/finance"
+                <a href="/products/pillar/finance"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #B8860B;">Finance</a>
-                <a href="/product/pillar/knowledge"
+                <a href="/products/pillar/knowledge"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #16325C;">Knowledge</a>
-                <a href="/product/pillar/relationships"
+                <a href="/products/pillar/relationships"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #7A2340;">Relationships</a>
-                <a href="/product/pillar/career"
+                <a href="/products/pillar/career"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #10182B;">Career</a>
-                <a href="/product/pillar/mindset"
+                <a href="/products/pillar/mindset"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #4B2E6E;">Mindset</a>
-                <a href="/product/pillar/lifestyle"
+                <a href="/products/pillar/lifestyle"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #1F5C57;">Lifestyle</a>
-                <a href="/product/pillar/purpose"
+                <a href="/products/pillar/purpose"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #204D34;">Purpose</a>
-                <a href="/product/pillar/home"
+                <a href="/products/pillar/home"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #3A3F47;">Home</a>
-                <a href="/product/pillar/style"
+                <a href="/products/pillar/style"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #5A2A52;">Style</a>
             </div>

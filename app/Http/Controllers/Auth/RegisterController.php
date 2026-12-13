@@ -11,7 +11,7 @@ class RegisterController extends Controller
 {
     public function index()
     {
-        return view('register.index');
+        return view('auth.register');
     }
 
     public function store(Request $request)
@@ -26,6 +26,6 @@ class RegisterController extends Controller
 
         User::create($validatedData);
 
-        return redirect('/login')->with('loginSuccess', 'Registration Successfull, Please Login!');
+        return redirect()->route('login')->with('loginSuccess', 'Registration Successfull, Please Login!');
     }
 }

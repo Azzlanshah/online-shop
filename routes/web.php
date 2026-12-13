@@ -28,16 +28,17 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 */
 
 Route::controller(PageController::class)->group(function () {
-    Route::get('/',         'home')->name('home');
-    Route::get('/about-us', 'aboutUs')->name('about');
+    Route::get('/',           'home')->name('home');
+    Route::get('/home',       'home')->name('home');
+    Route::get('/about-us',   'aboutUs')->name('about-us');
 });
 
 Route::controller(ContactController::class)
     ->prefix('contact')
     ->name('contact.')
     ->group(function () {
-        Route::get('/',      'contact')->name('index');
-        Route::post('/send', 'contactSend')->name('send');
+        Route::get('/',        'contact')->name('index');
+        Route::post('/send',   'contactSend')->name('send');
     });
 
 
@@ -83,22 +84,24 @@ Route::controller(CheckoutController::class)
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('auth')->group(function () {
-    Route::middleware('guest')->group(function () {
-        Route::controller(RegisterController::class)->group(function () {
-            Route::get('/register',  'index')->name('register');
-            Route::post('/register', 'store');
+Route::middleware('guest')->group(function () {
+    Route::controller(RegisterController::class)
+        ->name('register.')
+        ->group(function () {
+            Route::get('/register',  'index')->name('index');
+            Route::post('/register', 'store')->name('store');
         });
 
-        Route::controller(LoginController::class)->group(function () {
-            Route::get('/login',  'index')->name('login');
-            Route::post('/login', 'authenticate');
+    Route::controller(LoginController::class)
+        ->name('login.')
+        ->group(function () {
+            Route::get('/login',  'index')->name('index');
+            Route::post('/login', 'authenticate')->name('authenticate');
         });
-    });
+});
 
-    Route::middleware('auth')->group(function () {
-        Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-    });
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
 
 

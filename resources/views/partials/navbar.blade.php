@@ -9,35 +9,34 @@
 
         {{-- TENGAH (LAYAR NON HP) --}}
         <div class="flex space-x-8 items-center">
-            <div class="relative hover:text-gray-400 cursor-pointer"
-                onmouseover="document.getElementById('pillarsDropdown').classList.toggle('hidden')">
-                <a href="/product">Product</a>
+            <div class="relative hover:text-gray-400 cursor-pointer">
+                <a href="{{ route('products.catalog') }}">Product</a>
                 <button type="button" onclick="document.getElementById('pillarsDropdown').classList.toggle('hidden')">
                     ▾
                 </button>
 
                 <div id="pillarsDropdown"
                     class="hidden absolute top-full left-0 w-64 bg-black border border-gray-800 rounded-lg shadow-xl p-3 space-y-3 z-50">
-                    <a href="/product/pillar/health" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/health" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #0F6B4C;">Health</a>
-                    <a href="/product/pillar/finance" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/finance" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #B8860B;">Finance</a>
-                    <a href="/product/pillar/knowledge" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/knowledge" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #16325C;">Knowledge</a>
-                    <a href="/product/pillar/relationships"
+                    <a href="/products/pillar/relationships"
                         class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #7A2340;">Relationships</a>
-                    <a href="/product/pillar/career" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/career" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #10182B;">Career</a>
-                    <a href="/product/pillar/mindset" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/mindset" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #4B2E6E;">Mindset</a>
-                    <a href="/product/pillar/lifestyle" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/lifestyle" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #1F5C57;">Lifestyle</a>
-                    <a href="/product/pillar/purpose" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/purpose" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #204D34;">Purpose</a>
-                    <a href="/product/pillar/home" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/home" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #3A3F47;">Home</a>
-                    <a href="/product/pillar/style" class="block p-2 text-sm text-white rounded hover:opacity-80"
+                    <a href="/products/pillar/style" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #5A2A52;">Style</a>
                 </div>
             </div>
@@ -57,6 +56,7 @@
                 }
             @endphp
 
+            {{-- Keranjang --}}
             <a href="{{ route('cart.index') }}" class="relative flex items-center">
 
                 {{-- Ikon/tombol Keranjang --}}
@@ -70,39 +70,18 @@
                 </span>
             </a>
 
+            {{-- Login --}}
             <div>
-                <a href="/login">
+                <a href="{{ route('login.index') }}">
                     <img src="{{ asset('assets/icons/login.svg') }}" alt="Login" class="w-6 h-6 brightness-0 invert">
                 </a>
             </div>
 
-            {{-- Ikon/tombol menu pada layar hp --}}
+            {{-- Ikon/tombol menu pada layar hp
             <button id="toggler" onclick="document.getElementById('toggler-items').classList.toggle('hidden')"
                 class="block md:hidden">
                 <img src="{{ asset('assets/icons/menu.svg') }}" alt="Menu" class="w-6 h-6 brightness-0 invert">
-            </button>
-
-            {{-- <div class="relative">
-                <div id="toggler-items"
-                    class="hidden absolute top-7 right-5 w-40 bg-dark border border-gray-800 rounded-lg shadow-xl z-50">
-                    <a href="/logout" class="block space-x-2 p-2">
-                        <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
-                            class="w-6 h-6 brightness-0 invert inline-block">
-                        <p class="inline-block">Logout</p>
-                    </a>
-                    <a href="/logout" class="block space-x-2 p-2">
-                        <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
-                            class="w-6 h-6 brightness-0 invert inline-block">
-                        <p class="inline-block">Logout</p>
-                    </a>
-                    <p class="border-t border-gray-800 m-0 p-0"></p>
-                    <a href="/logout" class="block space-x-2 p-2">
-                        <img src="{{ asset('assets/icons/menu.svg') }}" alt="Login"
-                            class="w-6 h-6 brightness-0 invert inline-block">
-                        <p class="inline-block">Dashboard</p>
-                    </a>
-                </div>
-            </div> --}}
+            </button> --}}
 
             <!-- DROPDOWN -->
             <div class="relative inline-block text-left" id="dropdown-wrapper">
@@ -110,7 +89,7 @@
                 <!-- Trigger Button -->
                 <button type="button" id="dropdown-button" class="shadow-sm hover:bg-gray-800" aria-expanded="false"
                     aria-haspopup="true">
-                    <img src="{{ asset('assets/icons/account_circle.svg') }}" alt=""
+                    <img src="{{ asset('assets/icons/menu.svg') }}" alt=""
                         class="w-6 h-6 brightness-0 invert">
                 </button>
 
@@ -135,15 +114,15 @@
                             </a>
                         @endif
                         <a href="#" class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">
-                            <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                            <img src="{{ asset('assets/icons/paid.svg') }}" alt="Login"
                                 class="w-6 h-6 brightness-0 invert inline-block">
-                            <p class="inline-block">Logout</p>
+                            <p class="inline-block">Example</p>
                         </a>
                         <a href="#" class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800"
                             role="menuitem">
-                            <img src="{{ asset('assets/icons/logout.svg') }}" alt="Login"
+                            <img src="{{ asset('assets/icons/paid.svg') }}" alt="Login"
                                 class="w-6 h-6 brightness-0 invert inline-block">
-                            <p class="inline-block">Logout</p>
+                            <p class="inline-block">Example</p>
                         </a>
 
                         <!-- Divider -->

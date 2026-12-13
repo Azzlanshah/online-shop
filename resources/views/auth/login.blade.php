@@ -26,7 +26,7 @@
                                     {{ session('loginError') }}
                                 </div>
                             @endif
-                            <form action="{{ route('login') }}" method="POST">
+                            <form action="{{ route('login.authenticate') }}" method="POST">
                                 @csrf
                                 {{-- Email --}}
                                 <input type="email" name="email" placeholder="name@example.com"
@@ -55,7 +55,7 @@
                                 </button>
                             </form>
                             <p class="mt-6 text-s text-gray-500 text-center">Not Registered?
-                                <a href="/register" class="border-b border-gray-500 border-dotted text-teal-500">Register
+                                <a href="{{ route('register.index') }}" class="border-b border-gray-500 border-dotted text-teal-500">Register
                                     Now!</a>
                             </p>
                             <p class="mt-6 text-xs text-gray-600 text-center">

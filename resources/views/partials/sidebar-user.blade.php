@@ -5,44 +5,43 @@
     </a>
     {{-- <div class="space-y-4 px-4 pt-2"> --}}
     <div class="space-y-2 pt-2">
-        <a href="/user/dashboard" @class([
+        <a href="{{ route('user.dashboard') }}" @class([
             'flex gap-2 p-4',
-            'bg-teal-600 rounded-full' => Request::is('user/dashboard'),
-            'hover:bg-teal-600 rounded-full' => !Request::is('user/dashboard'),
+            'bg-teal-600 rounded-full' => request()->routeIs('user.dashboard'),
+            'hover:bg-teal-600 rounded-full' => !request()->routeIs('user/dashboard'),
         ])>
-            <img src="{{ asset('assets/icons/home.svg') }}" alt="Icon Product"
-                class="w-6 h-6 brightness-0 invert">
+            <img src="{{ asset('assets/icons/home.svg') }}" alt="Icon Product" class="w-6 h-6 brightness-0 invert">
             <p>
                 Home
             </p>
         </a>
-        <a href="/user/dashboard/orders" @class([
+        <a href="{{ route('user.orders') }}" @class([
             'flex gap-2 p-4',
-            'bg-teal-600 rounded-full' => Request::is('user/dashboard/orders'),
-            'hover:bg-teal-600 rounded-full' => !Request::is('user/dashboard/orders'),
+            'bg-teal-600 rounded-full' => request()->routeIs('user/orders'),
+            'hover:bg-teal-600 rounded-full' => !request()->routeIs('user/orders'),
         ])>
-            <img src="{{ asset('assets/icons/local_mall.svg') }}" alt="Icon Product" class="w-6 h-6 brightness-0 invert">
+            <img src="{{ asset('assets/icons/local_mall.svg') }}" alt="Icon Product"
+                class="w-6 h-6 brightness-0 invert">
             <p>
                 My Orders
             </p>
         </a>
-        <a href="/user/dashboard/wishlists" @class([
+        <a href="{{ route('user.wishlists') }}" @class([
             'flex gap-2 p-4',
-            'bg-teal-600 rounded-full' => Request::is('user/dashboard/wishlists'),
-            'hover:bg-teal-600 rounded-full' => !Request::is('user/dashboard/wishlists'),
+            'bg-teal-600 rounded-full' => request()->routeIs('user/wishlists'),
+            'hover:bg-teal-600 rounded-full' => !request()->routeIs('user/wishlists'),
         ])>
             <img src="{{ asset('assets/icons/favorite.svg') }}" alt="Icon Product" class="w-6 h-6 brightness-0 invert">
             <p>
                 Wishlist
             </p>
         </a>
-        <a href="/user/dashboard/settings" @class([
+        <a href="{{ route('user.settings') }}" @class([
             'flex gap-2 p-4',
-            'bg-teal-600 rounded-full' => Request::is('user/dashboard/settings'),
-            'hover:bg-teal-600 rounded-full' => !Request::is('user/dashboard/settings'),
+            'bg-teal-600 rounded-full' => request()->routeIs('user/settings'),
+            'hover:bg-teal-600 rounded-full' => !request()->routeIs('user/settings'),
         ])>
-            <img src="{{ asset('assets/icons/settings.svg') }}" alt="Icon Product"
-                class="w-6 h-6 brightness-0 invert">
+            <img src="{{ asset('assets/icons/settings.svg') }}" alt="Icon Product" class="w-6 h-6 brightness-0 invert">
             <p>
                 Pengaturan
             </p>
