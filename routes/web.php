@@ -3,11 +3,12 @@
 use Illuminate\Support\Facades\Route;
 
 // SHOP
-use App\Http\Controllers\Shop\CartController;
-use App\Http\Controllers\Shop\CheckoutController;
 use App\Http\Controllers\Shop\ContactController;
 use App\Http\Controllers\Shop\PageController;
-use App\Http\Controllers\Shop\ProductController;
+use App\Http\Controllers\Shop\CartController as ShopCartController;
+use App\Http\Controllers\Shop\CheckoutController as ShopCheckoutController;
+use App\Http\Controllers\Shop\ProductController as ShopProductController;
+use App\Http\Controllers\Shop\PillarController as ShopPillarController;
 
 // AUTH
 use App\Http\Controllers\Auth\LoginController;
@@ -18,8 +19,7 @@ use App\Http\Controllers\User\DashboardController as UserDashboardController;
 
 // ADMIN
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-
-
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,11 +27,12 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 |--------------------------------------------------------------------------
 */
 
-Route::controller(PageController::class)->group(function () {
-    Route::get('/',           'home')->name('home');
-    Route::get('/home',       'home')->name('home');
-    Route::get('/about-us',   'aboutUs')->name('about-us');
-});
+Route::controller(PageController::class)
+    ->group(function () {
+        Route::get('/',           'home')->name('home');
+        Route::get('/home',       'home')->name('home');
+        Route::get('/about-us',   'aboutUs')->name('about-us');
+    });
 
 Route::controller(ContactController::class)
     ->prefix('contact')
@@ -49,26 +50,35 @@ Route::controller(ContactController::class)
 |--------------------------------------------------------------------------
 */
 
-Route::controller(ProductController::class)
-    ->prefix('products')
+Route::prefix('products')
     ->name('products.')
     ->group(function () {
-        Route::get('/',                     'catalog')->name('catalog');
-        Route::get('/pillar/{pillar:slug}', 'showPillar')->name('pillar');
-        Route::get('/{product:slug}',       'showProduct')->name('detail');
+        Route::controller(ShopProductController::class)->group(function () {
+            Route::get('/',                       'index')->name('index');
+            Route::get('/{product:slug}',         'show')->name('show');
+            Route::get('/pillar/{pillar:slug}',   'showPillar')->name('showPillar');
+        });
     });
 
-Route::controller(CartController::class)
+Route::prefix('pillars')
+    ->name('pillars.')
+    ->group(function () {
+        Route::controller(ShopPillarController::class)->group(function () {
+            Route::get('/',   'index')->name('index');
+        });
+    });
+
+Route::controller(ShopCartController::class)
     ->prefix('cart')
     ->name('cart.')
     ->group(function () {
-        Route::get('/',               'cart')->name('index');
-        Route::post('/add/{id}',      'addToCart')->name('add');
-        Route::post('/remove/{id}',   'removeFromCart')->name('remove');
-        Route::post('/quantity/{id}', 'updateQuantity')->name('quantity');
+        Route::get('/',               'index')->name('index');
+        Route::post('/add/{id}',      'add')->name('add');
+        Route::post('/update/{id}',   'update')->name('update');
+        Route::post('/remove/{id}',   'remove')->name('remove');
     });
 
-Route::controller(CheckoutController::class)
+Route::controller(ShopCheckoutController::class)
     ->prefix('checkout')
     ->name('checkout.')
     ->group(function () {
@@ -131,19 +141,55 @@ Route::prefix('user/dashboard')
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('admin/dashboard')
+Route::middleware(['auth', 'isAdmin'])
+    ->prefix('admin')
     ->name('admin.')
-    ->middleware(['auth', 'isAdmin'])
-    ->controller(AdminDashboardController::class)
     ->group(function () {
-        Route::get('/',                        'index')->name('dashboard');
-        Route::get('/products',                'products')->name('products');
-        Route::get('/products/tambah-product', 'tambahProduct')->name('products.create');
-        Route::get('/pillars',                 'pillars')->name('pillars');
-        Route::get('/orders',                  'orders')->name('orders');
-        Route::get('/orders/detail',           'orderDetail')->name('orders.detail');
-        Route::get('/customers',               'customers')->name('customers');
-        Route::get('/settings',                'settings')->name('settings');
+        Route::controller(AdminDashboardController::class)->group(function () {
+            Route::get('/dashboard',       'index')->name('dashboard');
+
+
+            Route::get('/pillars',         'pillars')->name('pillars');
+            Route::get('/orders',          'orders')->name('orders');
+            Route::get('/orders/detail',   'orderDetail')->name('orders.detail');
+            Route::get('/customers',       'customers')->name('customers');
+            Route::get('/settings',        'settings')->name('settings');
+        });
+
+
+        // Route::controller(AdminProductController::class)
+        //     ->prefix('products/')
+        //     ->name('products.')
+        //     ->group(function () {
+        //         Route::get('/',                 'index')->name('index');
+        //         Route::get('/create',           'create')->name('create');
+        //         Route::post('',                 'store')->name('store');
+        //         Route::post('/{product}',       'show')->name('show');
+        //         Route::get('/{product}/edit',   'edit')->name('edit');
+        //         Route::patch('/{product}',      'update')->name('update');
+        //         Route::delete('/{product}',     'destroy')->name('destroy');
+        //     });
+
+        Route::resource('products', AdminProductController::class);
+
+
+        // Route::controller(AdminPillarController::class)->group(function () {
+        //     Route::get('/pillars',         'pillars')->name('pillars');
+        // });
+
+        // Route::controller(AdminOrderController::class)->group(function () {
+        //     Route::get('/orders',          'orders')->name('orders');
+        //     Route::get('/orders/detail',   'orderDetail')->name('orders.detail');
+        // });
+
+        // Route::controller(AdminCustomerController::class)->group(function () {
+        //     Route::get('/customers',       'customers')->name('customers');
+        // });
+
+        // Route::controller(AdminSettingController::class)->group(function () {
+
+        //     Route::get('/settings',        'settings')->name('settings');
+        // });
     });
 
 
@@ -156,6 +202,10 @@ Route::prefix('admin/dashboard')
 
 if (app()->environment('local')) {
     Route::prefix('tests')->name('tests.')->group(function () {
+        Route::get('/index', function () {
+            return view('tests.index');
+        })->name('index');
+
         Route::get('/user-dashboard', function () {
             return view('tests.user-dashboard');
         })->name('user-dashboard');

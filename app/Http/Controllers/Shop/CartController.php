@@ -8,13 +8,13 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    public function cart()
+    public function index()
     {
         $cart = session()->get('cart', []);
         return view('shop.cart.index', compact('cart'));
     }
 
-    public function addToCart(string $id)
+    public function add(string $id)
     {
         $product = Product::with('pillars')->findOrFail($id);
         $cart = session()->get('cart', []);
@@ -52,17 +52,7 @@ class CartController extends Controller
         );
     }
 
-    public function removeFromCart(string $id)
-    {
-        $cart = session()->get('cart', []);
-        if (isset($cart[$id])) {
-            unset($cart[$id]);
-            session()->put('cart', $cart);
-        }
-        return redirect()->back();
-    }
-
-    public function updateQuantity(Request $request, string $id)
+    public function update(Request $request, string $id)
     {
         $request->validate([
             'quantity' => 'required|integer|min:0'
@@ -81,6 +71,16 @@ class CartController extends Controller
             session()->put('cart', $cart);
         }
 
+        return redirect()->back();
+    }
+
+    public function remove(string $id)
+    {
+        $cart = session()->get('cart', []);
+        if (isset($cart[$id])) {
+            unset($cart[$id]);
+            session()->put('cart', $cart);
+        }
         return redirect()->back();
     }
 }

@@ -19,6 +19,7 @@
                 extend: {
                     colors: {
                         dark: '#000000',
+                        light: '#ffffff',
                     }
                 }
             }
@@ -40,13 +41,13 @@
 <body class="min-h-screen max-h-screen bg-gray-950 text-white font-sans grid grid-cols-10">
 
     <aside class="col-span-2">
-        @include('partials.sidebar-admin')
+        @include('partials.admin.sidebar')
     </aside>
 
 
     <div class="col-span-8">
         <nav class="col-span-10">
-            @include('partials.topbar-admin')
+            @include('partials.admin.topbar')
         </nav>
         <main class="max-h-[calc(100vh-4rem)] overflow-auto ml-3 mt-4 pr-2 pb-2">
             @yield('content')

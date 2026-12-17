@@ -10,7 +10,7 @@
                 Anda.
             </p>
             <div class="space-x-4">
-                <a href="{{ route('products.catalog') }}"
+                <a href="{{ route('products.index') }}"
                     class="bg-white text-black px-8 py-3 font-bold rounded hover:bg-gray-300 transition-colors">Lihat
                     Produk</a>
                 <a href="{{ route('about-us') }}"
@@ -35,9 +35,9 @@
                 <a href="/products/pillar/knowledge"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #16325C;">Knowledge</a>
-                <a href="/products/pillar/relationships"
+                <a href="/products/pillar/relationship"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
-                    style="background-color: #7A2340;">Relationships</a>
+                    style="background-color: #7A2340;">Relationship</a>
                 <a href="/products/pillar/career"
                     class="block p-4 rounded text-center text-white font-bold hover:opacity-80 transition-opacity"
                     style="background-color: #10182B;">Career</a>
@@ -64,15 +64,15 @@
     <section class="py-16 border-t border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center mb-8">
-                <!-- JUDUL DIGANTI DI SINI -->
+
                 <h2 class="text-3xl font-bold">Produk Terbaru</h2>
-                <a href="{{ route('products.catalog') }}" class="text-sm text-gray-400 hover:text-white underline transition-colors">Lihat
+                <a href="{{ route('products.index') }}" class="text-sm text-gray-400 hover:text-white underline transition-colors">Lihat
                     Semua</a>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 @foreach ($latestProducts as $product)
-                    <a href="{{ route('products.detail', $product->slug) }}"
+                    <a href="{{ route('products.show', $product->slug) }}"
                         class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden flex flex-col aspect-[3/4] hover:border-gray-600 transition-all shadow-lg group block">
                         <div class="w-full aspect-square relative bg-gray-800 overflow-hidden">
                             <img src="{{ asset('assets/images/' . $product->image_path) }}"

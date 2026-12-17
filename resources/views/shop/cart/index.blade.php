@@ -5,7 +5,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <h1 class="text-3xl font-bold mb-8 border-b border-gray-800 pb-4">
-                Keranjang Belanja Toko Lotus
+                @auth
+                    Keranjang Belanja {{ auth()->user()->name }}
+                @else
+                    Keranjang Belanja Anda
+                @endauth
             </h1>
 
             @if (session('success'))
@@ -18,7 +22,8 @@
                 {{-- Jika keranjang kosong --}}
                 <div class="text-center py-20 text-gray-500">
                     <p class="mb-4">Keranjang belanjaanmu masih kosong.</p>
-                    <a href="{{ route('products.catalog') }}" class="bg-white text-black px-6 py-2 rounded font-bold text-sm hover:bg-gray-300">
+                    <a href="{{ route('products.index') }}"
+                        class="bg-white text-black px-6 py-2 rounded font-bold text-sm hover:bg-gray-300">
                         Cari Produk
                     </a>
                 </div>
@@ -70,7 +75,7 @@
 
                                         {{-- Jumlah --}}
                                         <td class="py-4">
-                                            <form action="{{ route('cart.quantity', $id) }}" method="POST"
+                                            <form action="{{ route('cart.update', $id) }}" method="POST"
                                                 class="flex items-center gap-3">
                                                 @csrf
 

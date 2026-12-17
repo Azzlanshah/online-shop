@@ -10,6 +10,8 @@ class OrderItem extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     protected $keyType = 'string';
     public $incrementing = false;
 

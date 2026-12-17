@@ -21,6 +21,26 @@
             max-width: 100vw;
             overflow-x: hidden;
         }
+
+        @keyframes marquee-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-marquee-right {
+            animation: marquee-right 15s linear infinite;
+            will-change: transform;
+        }
+
+        /* Pause saat hover */
+        .animate-marquee-right:hover {
+            animation-play-state: paused;
+        }
     </style>
 
     <script src="{{ mix('js/app.js') }}" defer></script>
@@ -29,7 +49,7 @@
 <body class="min-h-screen bg-gray-950 text-white font-sans flex flex-col">
 
     @if (empty($hideNavbar))
-        @include('partials.navbar')
+        @include('partials.shop.navbar')
     @endif
 
     <main class="flex-grow">
@@ -37,7 +57,7 @@
     </main>
 
     @if (empty($hideFooter))
-        @include('partials.footer')
+        @include('partials.shop.footer')
     @endif
 
 </body>

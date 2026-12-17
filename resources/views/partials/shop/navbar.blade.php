@@ -10,7 +10,7 @@
         {{-- TENGAH (LAYAR NON HP) --}}
         <div class="flex space-x-8 items-center">
             <div class="relative hover:text-gray-400 cursor-pointer">
-                <a href="{{ route('products.catalog') }}">Product</a>
+                <a href="{{ route('products.index') }}">Product</a>
                 <button type="button" onclick="document.getElementById('pillarsDropdown').classList.toggle('hidden')">
                     ▾
                 </button>
@@ -23,9 +23,9 @@
                         style="background-color: #B8860B;">Finance</a>
                     <a href="/products/pillar/knowledge" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #16325C;">Knowledge</a>
-                    <a href="/products/pillar/relationships"
+                    <a href="/products/pillar/relationship"
                         class="block p-2 text-sm text-white rounded hover:opacity-80"
-                        style="background-color: #7A2340;">Relationships</a>
+                        style="background-color: #7A2340;">Relationship</a>
                     <a href="/products/pillar/career" class="block p-2 text-sm text-white rounded hover:opacity-80"
                         style="background-color: #10182B;">Career</a>
                     <a href="/products/pillar/mindset" class="block p-2 text-sm text-white rounded hover:opacity-80"
@@ -41,6 +41,7 @@
                 </div>
             </div>
 
+            <a href="/pillars" class="hover:text-gray-400">Pillars</a>
             <a href="/about-us" class="hover:text-gray-400">About Us</a>
             <a href="/contact" class="hover:text-gray-400">Contact</a>
         </div>
@@ -89,8 +90,7 @@
                 <!-- Trigger Button -->
                 <button type="button" id="dropdown-button" class="shadow-sm hover:bg-gray-800" aria-expanded="false"
                     aria-haspopup="true">
-                    <img src="{{ asset('assets/icons/menu.svg') }}" alt=""
-                        class="w-6 h-6 brightness-0 invert">
+                    <img src="{{ asset('assets/icons/menu.svg') }}" alt="" class="w-6 h-6 brightness-0 invert">
                 </button>
 
                 <!-- Dropdown Menu -->
@@ -105,12 +105,19 @@
                                     class="w-6 h-6 brightness-0 invert inline-block">
                                 <p class="inline-block">Dashboard Admin</p>
                             </a>
+                        @elseif(auth()->check())
+                            <a href="{{ route('user.dashboard') }}"
+                                class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">
+                                <img src="{{ asset('assets/icons/square-dashboard-stroke-round.svg') }}" alt="Login"
+                                    class="w-6 h-6 brightness-0 invert inline-block">
+                                <p class="inline-block">Dashboard {{ auth()->user()->name }}</p>
+                            </a>
                         @else
                             <a href="{{ route('user.dashboard') }}"
                                 class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">
                                 <img src="{{ asset('assets/icons/square-dashboard-stroke-round.svg') }}" alt="Login"
                                     class="w-6 h-6 brightness-0 invert inline-block">
-                                <p class="inline-block">My Dashboard</p>
+                                <p class="inline-block">Dashboard</p>
                             </a>
                         @endif
                         <a href="#" class="block px-4 py-2 space-x-4 text-sm hover:bg-gray-800" role="menuitem">

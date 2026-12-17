@@ -55,7 +55,7 @@
                                 </button>
                             </form>
                             <p class="mt-6 text-s text-gray-500 text-center">Already Registered?
-                                <a href="{{ route('login') }}" class="border-b border-gray-500 border-dotted text-teal-500">Login</a>
+                                <a href="{{ route('login.index') }}" class="border-b border-gray-500 border-dotted text-teal-500">Login</a>
                             </p>
                             <p class="mt-6 text-xs text-gray-600 text-center">
                                 I agree to abide by templatana's

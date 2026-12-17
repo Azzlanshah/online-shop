@@ -10,16 +10,10 @@ class Pillar extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     protected $keyType = 'string';
     public $incrementing = false;
-
-    // protected $fillable = [
-    //     'name',
-    //     'slug',
-    //     'color'
-    // ];
-
-    protected $guarded = 'id';
 
     protected static function boot()
     {

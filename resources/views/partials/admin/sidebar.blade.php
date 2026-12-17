@@ -15,7 +15,7 @@
                 Home
             </p>
         </a>
-        <a href="{{ route('admin.products') }}" @class([
+        <a href="{{ route('admin.products.index') }}" @class([
             'flex gap-2 p-4',
             'bg-teal-600 rounded-full' => request()->routeIs('admin.products*'),
             'hover:bg-teal-600 rounded-full' => !request()->routeIs('admin.products*'),

@@ -10,25 +10,10 @@ class Product extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     protected $keyType = 'string';
     public $incrementing = false;
-
-    const UPDATED_AT = null;
-
-    // protected $fillable = [
-    //     'name',
-    //     'slug',
-    //     'description',
-    //     'price',
-    //     'image',
-    //     'stock',
-    //     'is_active',
-    //     'is_trending',
-    //     'is_best_seller',
-    //     'is_featured'
-    // ];
-
-    protected $guarded = 'id';
 
     protected static function boot()
     {

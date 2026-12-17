@@ -1,5 +1,7 @@
 @extends('layouts.auth')
 
+@section('title', 'Login - Lotus')
+
 @section('content')
     <section class="min-h-screen mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="max-w-screen w-full m-0 sm:mt-12 bg-black sm:rounded-lg flex justify-center overflow-hidden">
@@ -55,7 +57,8 @@
                                 </button>
                             </form>
                             <p class="mt-6 text-s text-gray-500 text-center">Not Registered?
-                                <a href="{{ route('register.index') }}" class="border-b border-gray-500 border-dotted text-teal-500">Register
+                                <a href="{{ route('register.index') }}"
+                                    class="border-b border-gray-500 border-dotted text-teal-500">Register
                                     Now!</a>
                             </p>
                             <p class="mt-6 text-xs text-gray-600 text-center">

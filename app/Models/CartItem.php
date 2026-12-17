@@ -10,10 +10,10 @@ class CartItem extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     protected $keyType = 'string';
     public $incrementing = false;
-
-    protected $guarded = 'id';
 
     protected static function boot()
     {

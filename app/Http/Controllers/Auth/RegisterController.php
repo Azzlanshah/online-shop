@@ -26,6 +26,6 @@ class RegisterController extends Controller
 
         User::create($validatedData);
 
-        return redirect()->route('login')->with('loginSuccess', 'Registration Successfull, Please Login!');
+        return redirect()->route('login.index')->with('loginSuccess', 'Registration Successfull, Please Login!');
     }
 }

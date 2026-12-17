@@ -16,19 +16,19 @@
                         <h2 class="text-xl font-semibold mb-5">Informasi Kontak</h2>
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-sm text-gray-300 mb-2">Nama Lengkap</label>
-                                <input type="text" name="name" placeholder="Andi Budiman"
+                                <label for="name" class="block text-sm text-gray-300 mb-2">Nama Lengkap</label>
+                                <input type="text" name="name" id="name" placeholder="Andi Budiman"
                                     class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200">
                             </div>
                             <div>
-                                <label class="block text-sm text-gray-300 mb-2">Email</label>
-                                <input type="email" name="email" placeholder="andi@gmail.com"
+                                <label for="email" class="block text-sm text-gray-300 mb-2">Email</label>
+                                <input type="email" name="email" id="email" placeholder="andi@gmail.com"
                                     class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200">
                             </div>
                             <div>
-                                <label class="block text-sm text-gray-300 mb-2">Nomor WhatsApp</label>
-                                <input type="tel" name="phone" placeholder="08xxxxxxxxxx" pattern="08[0-9]{8,11}"
-                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                <label for="phone" class="block text-sm text-gray-300 mb-2">Nomor WhatsApp</label>
+                                <input type="tel" name="phone" id="phone" placeholder="08xxxxxxxxxx"
+                                    pattern="08[0-9]{8,11}" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                     class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200">
                             </div>
                         </div>
@@ -39,19 +39,20 @@
                         <h2 class="text-xl font-semibold mb-5">Alamat Pengiriman</h2>
                         <div class="space-y-4">
                             <div>
-                                <label class="block text-sm text-gray-300 mb-2">Alamat Lengkap</label>
-                                <textarea name="address" rows="2" placeholder="Jalan Gunung Leuser, Tanjung Marulak, Kecamatan Rambutan."
+                                <label for="address" class="block text-sm text-gray-300 mb-2">Alamat Lengkap</label>
+                                <textarea name="address" id="address" rows="2"
+                                    placeholder="Jalan Gunung Leuser, Tanjung Marulak, Kecamatan Rambutan."
                                     class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200 resize-none"></textarea>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 space-y-4 md:space-y-0">
                                 <div>
-                                    <label class="block text-sm text-gray-300 mb-2">Kota</label>
-                                    <input type="text" name="city" placeholder="Tebing Tinggi"
+                                    <label for="city" class="block text-sm text-gray-300 mb-2">Kota</label>
+                                    <input type="text" name="city" id="city" placeholder="Tebing Tinggi"
                                         class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200">
                                 </div>
                                 <div>
-                                    <label class="block text-sm text-gray-300 mb-2">Kode Pos</label>
-                                    <input type="text" name="postal_code" placeholder="20616"
+                                    <label for="postal_code" class="block text-sm text-gray-300 mb-2">Kode Pos</label>
+                                    <input type="text" name="postal_code" id="postal_code" placeholder="20616"
                                         class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200">
                                 </div>
                             </div>
@@ -60,8 +61,8 @@
 
                     {{-- CATATAN PESANAN --}}
                     <div class="bg-gray-900 border border-gray-800 rounded-lg p-6">
-                        <h2 class="text-xl font-semibold mb-5">Catatan Pesanan</h2>
-                        <textarea name="notes" rows="8" placeholder="Catatan Pesanan (Opsional)"
+                        <label for="notes" class="block text-xl font-semibold mb-5">Catatan Pesanan</label>
+                        <textarea name="notes" id="notes" rows="8" placeholder="Catatan Pesanan (Opsional)"
                             class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 outline-none focus:border-gray-500 transition duration-200 resize-none"></textarea>
                     </div>
                 </div>

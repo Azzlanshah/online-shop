@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
             ['email' => 'admin@lotus.com'],
             [
                 'name' => 'Admin Lotus',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('password'),
                 'role' => 'admin',
             ]
         );

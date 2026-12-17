@@ -29,7 +29,7 @@
 <body class="min-h-screen bg-gray-950 text-white font-sans flex flex-col">
 
     @if (empty($hideNavbar))
-        @include('partials.navbar')
+        @include('partials.auth.navbar')
     @endif
 
     <main class="flex-grow">
@@ -37,7 +37,7 @@
     </main>
 
     @if (empty($hideFooter))
-        @include('partials.footer')
+        @include('partials.auth.footer')
     @endif
 
 </body>
